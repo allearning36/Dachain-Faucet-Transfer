@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAC Wallet - Dachain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dev-container">
+        <div class="dev-card">
+            <div class="dev-info">
+                <span class="dev-label">Created by @allearning36</span>
+                <span class="dev-subtext">Follow For Alpha Updates</span>
+            </div>
+            <div class="follow-menu">
+                <button class="follow-btn">Follow Us 🚀</button>
+                <div class="dropdown-content">
+                    <a href="https://t.me/allearning36" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="https://x.com/allearning36" target="_blank"><i class="fab fa-x-twitter"></i> Twitter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>SEND <span class="highlight">DACC COINS</span></h2>
+            <button id="connectBtn" class="connect-btn">Connect Wallet</button>
+            <p id="walletAddress" class="status-text"></p>
+
+            <div class="input-group">
+                <label>Amount DACC Coins</label>
+                <input type="number" id="amount" placeholder="0.0" step="0.01">
+                <div class="balance-info">
+                    <span>Balance: <span id="userBalance">0.00</span> DACC</span>
+                    <div class="quick-amounts">
+                        <button class="chip green" id="btn001">0.01</button>
+                        <button class="chip" id="btn005">0.05</button>
+                        <button class="chip" id="btn100">1.0</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Recipient Address</label>
+                <div class="address-box">
+                    <input type="text" id="address" placeholder="0x...">
+                    <button class="random-btn" id="randomBtn">Random</button>
+                </div>
+            </div>
+
+            <button class="send-btn" id="sendBtn">Send DACC Coins</button>
+            <div id="txStatus" class="tx-status-container"></div>
+            
+            <div class="github-section">
+                <a href="https://github.com/allearning36/Dachain-Faucet-Transfer.git" target="_blank">
+                    <i class="fab fa-github"></i>
+                    <span>Source Code</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
