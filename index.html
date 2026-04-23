@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAC Wallet - Dachain</title>
+    <title>DACC Wallet - AllLearning36</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="dev-container">
-        <div class="dev-card">
+    <div class="top-bar">
+        <div class="dev-widget">
             <div class="dev-info">
-                <span class="dev-label">Created by @allearning36</span>
-                <span class="dev-subtext">Follow For Alpha Updates</span>
+                <strong>Created by @allearning36</strong>
+                <span class="alpha-tag">Follow For Alpha Updates</span>
             </div>
-            <div class="follow-menu">
-                <button class="follow-btn">Follow Us 🚀</button>
+            <div class="follow-dropdown">
+                <button class="follow-btn">Follow Me 🚀</button>
                 <div class="dropdown-content">
                     <a href="https://t.me/allearning36" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
                     <a href="https://x.com/allearning36" target="_blank"><i class="fab fa-x-twitter"></i> Twitter</a>
@@ -26,41 +26,42 @@
         </div>
     </div>
 
-    <div class="container">
-        <div class="card">
-            <h2>SEND <span class="highlight">DACC COINS</span></h2>
-            <button id="connectBtn" class="connect-btn">Connect Wallet</button>
-            <p id="walletAddress" class="status-text"></p>
+    <div class="wrapper">
+        <div class="app-card">
+            <h2>SEND <span class="gold-text">DACC COINS</span></h2>
+            
+            <div class="connection-status">
+                <div id="walletStatus" class="status-label">Disconnected</div>
+                <div id="walletAddress" class="wallet-id"></div>
+                <button id="connectBtn" class="connect-button">Connect Wallet</button>
+            </div>
 
-            <div class="input-group">
+            <div class="input-container">
                 <label>Amount DACC Coins</label>
                 <input type="number" id="amount" placeholder="0.0" step="0.01">
-                <div class="balance-info">
-                    <span>Balance: <span id="userBalance">0.00</span> DACC</span>
-                    <div class="quick-amounts">
-                        <button class="chip green" id="btn001">0.01</button>
+                <div class="balance-bar">
+                    <span class="bal-text">Balance: <span id="userBalance">0.00</span> DACC</span>
+                    <div class="chip-container">
+                        <button class="chip" id="btn001">0.01</button>
                         <button class="chip" id="btn005">0.05</button>
                         <button class="chip" id="btn100">1.0</button>
                     </div>
                 </div>
             </div>
 
-            <div class="input-group">
+            <div class="input-container">
                 <label>Recipient Address</label>
-                <div class="address-box">
+                <div class="address-input-group">
                     <input type="text" id="address" placeholder="0x...">
-                    <button class="random-btn" id="randomBtn">Random</button>
+                    <button id="randomBtn" class="rand-btn">Random</button>
                 </div>
             </div>
 
-            <button class="send-btn" id="sendBtn">Send DACC Coins</button>
-            <div id="txStatus" class="tx-status-container"></div>
+            <button id="sendBtn" class="big-send-btn">Send DACC Coins</button>
+            <div id="txStatus" class="tx-result"></div>
             
-            <div class="github-section">
-                <a href="https://github.com/allearning36/Dachain-Faucet-Transfer.git" target="_blank">
-                    <i class="fab fa-github"></i>
-                    <span>Source Code</span>
-                </a>
+            <div class="footer">
+                <a href="https://github.com/allearning36" target="_blank"><i class="fab fa-github"></i> GitHub Code Link</a>
             </div>
         </div>
     </div>
