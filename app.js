@@ -1,9 +1,13 @@
 const DACHAIN_PARAMS = {
-    chainId: '0x5586',
+    chainId: '21894', // 21894 in Hex
     chainName: 'DAC Testnet',
-    nativeCurrency: { name: 'DACC', symbol: 'DACC', decimals: 18 },
+    nativeCurrency: {
+        name: 'DACC',
+        symbol: 'DACC',
+        decimals: 18
+    },
     rpcUrls: ['https://rpctest.dachain.tech'], 
-    blockExplorerUrls: ['https://exptest.dachain.tech']
+    blockExplorerUrls: ['https://exptest.dachain.tech/']
 };
 
 let signer;
@@ -12,79 +16,87 @@ let provider;
 async function connectWallet() {
     if (window.ethereum) {
         try {
-            await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [DACHAIN_PARAMS] });
+            // নেটওয়ার্ক অটোমেটিক মেটামাস্কে অ্যাড করার লজিক
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_addEthereumChain',
+                    params: [DACHAIN_PARAMS]
+                });
+            } catch (addError) {
+                console.error("Network add error", addError);
+            }
+
             const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            document.getElementById('walletAddress').innerText = "CONNECTED: " + accounts[0].substring(0,6) + "..." + accounts[0].substring(38);
+            document.getElementById('walletAddress').innerText = accounts[0].substring(0,6) + "..." + accounts[0].substring(38);
+            document.getElementById('walletStatus').innerText = "CONNECTED";
             document.getElementById('connectBtn').innerText = "SECURED ✅";
+            
             provider = new ethers.providers.Web3Provider(window.ethereum);
             signer = provider.getSigner();
             updateBalance(accounts[0]);
-        } catch (error) { console.error("Login Error", error); }
-    } else { alert("Wallet not found!"); }
+        } catch (error) {
+            console.error("Connection failed", error);
+        }
+    } else {
+        alert("Please Install MetaMask!");
+    }
 }
 
 async function updateBalance(account) {
-    const balance = await provider.getBalance(account);
-    document.getElementById('userBalance').innerText = ethers.utils.formatEther(balance).substring(0, 6);
-}
-
-function setAmount(val) {
-    document.getElementById('amount').value = val;
-}
-
-function generateRandomAddress() {
-    const chars = "0123456789abcdef";
-    let addr = "0x";
-    for (let i = 0; i < 40; i++) {
-        addr += chars[Math.floor(Math.random() * 16)];
+    try {
+        const balance = await provider.getBalance(account);
+        document.getElementById('userBalance').innerText = ethers.utils.formatEther(balance).substring(0, 6);
+    } catch (e) {
+        console.error("Balance fetch error", e);
     }
-    document.getElementById('address').value = addr;
+}
+
+function setAmount(val, btnId) {
+    document.getElementById('amount').value = val;
+    document.querySelectorAll('.chip').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(btnId).classList.add('active');
 }
 
 async function sendTransaction() {
+    const statusDiv = document.getElementById('txStatus');
     const recipient = document.getElementById('address').value;
     const amount = document.getElementById('amount').value;
-    const statusDiv = document.getElementById('txStatus');
 
-    if (!signer) { alert("Connect Wallet First!"); return; }
-    if (!ethers.utils.isAddress(recipient)) { alert("Invalid Address!"); return; }
+    if (!signer) return alert("Please Connect Wallet!");
+    if (!ethers.utils.isAddress(recipient)) return alert("Invalid Address!");
 
     statusDiv.innerHTML = "<span style='color: orange;'>Processing...</span>";
 
     try {
-        const tx = { 
-            to: recipient, 
-            value: ethers.utils.parseEther(amount.toString()) 
-        };
-        const transaction = await signer.sendTransaction(tx);
+        const tx = await signer.sendTransaction({
+            to: recipient,
+            value: ethers.utils.parseEther(amount.toString())
+        });
         
-        // Template literal fixed here (No more 6 errors)
-        const explorerUrl = "https://exptest.dachain.tech/tx/" + transaction.hash;
-        statusDiv.innerHTML = "<span style='color: #2e7d32;'>Send Success: </span><a href='" + explorerUrl + "' target='_blank' style='color: #2e7d32; font-weight: bold; text-decoration: underline;'>Transaction Hash</a>";
+        // ট্রানজেকশন সফল হলে আপনার এক্সপ্লোরার লিঙ্কসহ মেসেজ
+        const explorerUrl = "https://exptest.dachain.tech/tx/" + tx.hash; 
+        statusDiv.innerHTML = "<span style='color: green; font-weight: bold;'>Sent Success!</span><br>" + 
+                             "<a href='" + explorerUrl + "' target='_blank' style='color: #b8860b; text-decoration: underline; font-size: 11px;'>View on Explorer</a>";
         
-        setTimeout(async () => {
-            const addr = await signer.getAddress();
-            updateBalance(addr);
+        // ৫ সেকেন্ড পর ব্যালেন্স আপডেট
+        setTimeout(() => {
+            signer.getAddress().then(addr => updateBalance(addr));
         }, 5000);
-    } catch (error) {
-        statusDiv.innerHTML = "<span style='color: red;'>Failed! Transaction Rejected or Error.</span>";
-        console.error(error);
+
+    } catch (err) {
+        statusDiv.innerHTML = "<span style='color: red;'>Failed! Transaction Rejected.</span>";
+        console.error(err);
     }
 }
 
-// Button listeners initialization
 document.addEventListener('DOMContentLoaded', () => {
-    const connectBtn = document.getElementById('connectBtn');
-    const sendBtn = document.getElementById('sendBtn');
-    const randomBtn = document.getElementById('randomBtn');
-    const btn001 = document.getElementById('btn001');
-    const btn005 = document.getElementById('btn005');
-    const btn100 = document.getElementById('btn100');
-
-    if(connectBtn) connectBtn.onclick = connectWallet;
-    if(sendBtn) sendBtn.onclick = sendTransaction;
-    if(randomBtn) randomBtn.onclick = generateRandomAddress;
-    if(btn001) btn001.onclick = () => setAmount(0.01);
-    if(btn005) btn005.onclick = () => setAmount(0.05);
-    if(btn100) btn100.onclick = () => setAmount(1.0);
+    document.getElementById('connectBtn').onclick = connectWallet;
+    document.getElementById('sendBtn').onclick = sendTransaction;
+    document.getElementById('btn001').onclick = () => setAmount(0.01, 'btn001');
+    document.getElementById('btn005').onclick = () => setAmount(0.05, 'btn005');
+    document.getElementById('btn100').onclick = () => setAmount(1.0, 'btn100');
+    document.getElementById('randomBtn').onclick = () => {
+        const rand = "0x" + Array.from({length: 40}, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join('');
+        document.getElementById('address').value = rand;
+    };
 });
